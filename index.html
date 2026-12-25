@@ -1,0 +1,92 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Una carta para Mel</title>
+<meta name="claude:search" content="Regalo interactivo en tres partes: un buzón donde se colocan estampillas, una carta con un recuadro para raspar que revela un video, y una tarjeta navideña con un gato. Transiciones con telón de flores.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);--bg:#f6e8dd;--paper:#fffdf6;--ink:#4a342d;--rose:#c4566a;--leaf:#6f8f68;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2b2024;color-scheme:dark}}:root[data-theme=dark]{--bg:#2b2024;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);font-family:Lora,Georgia,serif;display:flex;justify-content:center}
+main{position:relative;width:100%;max-width:420px;height:100%;overflow:hidden;background:linear-gradient(#fdf4ea,#e9ecd9);color:var(--ink)}
+section{position:absolute;inset:0;display:none;overflow-y:auto;text-align:center;padding:20px}section.on{display:block}
+h1{font:italic 400 28px Lora,Georgia,serif;margin:8px 0}p{margin:6px 0;line-height:1.5}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.go{border:0;background:var(--paper);border-radius:30px;padding:13px 30px;box-shadow:0 4px 14px #0002;margin:14px}
+.box{width:130px;height:95px;margin:14px auto 0;background:#8fb0a4;border-radius:65px 65px 8px 8px;position:relative;font-size:40px}
+.box:before{content:"";position:absolute;left:30px;right:30px;top:36px;height:10px;background:#3d4f49;border:3px solid #cfa857;border-radius:4px}
+.post{width:22px;height:60px;background:#8a6144;margin:0 auto 14px}
+.env{background:#f7e6c4;border-radius:8px;padding:56px 10px 22px;box-shadow:0 8px 20px #0002;position:relative;transition:transform 1s,opacity 1s}
+.env:before{content:"";position:absolute;inset:0 0 auto;height:50px;background:#efd8ac;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env.fly{transform:translateY(-190px) scale(.1);opacity:0}
+.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.st{width:66px;height:76px;font-size:34px;background:var(--paper);border:4px dotted #e3c9b5;padding:0}
+
+.tray{margin-top:18px}.st.no{animation:no .35s}@keyframes no{33%{transform:translateX(-6px)}66%{transform:translateX(6px)}}
+.letter{background:var(--paper) repeating-linear-gradient(transparent 0 29px,#eaded2 29px 30px);text-align:left;font-style:italic;font-size:17px;line-height:30px;padding:30px 22px;border-radius:6px;box-shadow:0 6px 20px #0002;white-space:pre-line}
+.name{font:600 24px 'Dancing Script',cursive}
+.sc{position:relative;width:min(100%,300px);aspect-ratio:1;margin:12px auto;border-radius:12px;overflow:hidden;background:#222;box-shadow:0 8px 20px #0003}
+.sc button{position:absolute;inset:0;width:100%;border:0;background:#2b1d22;color:#fff;font-size:20px}
+canvas{display:block;width:100%;height:100%;touch-action:none}.sc canvas{position:absolute;inset:0;cursor:grab}
+#vid{position:absolute;inset:0;background:#000;display:none;z-index:4}#vid video{width:100%;height:100%}
+#x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fffd;color:#222;font-size:20px}
+#s3{padding:0;background:#000;overflow:hidden}
+#tr{position:absolute;inset:0;pointer-events:none;z-index:9}
+#tr i{position:absolute;width:130px;height:130px;margin:-65px;display:grid;place-items:center;font:normal 88px serif;border-radius:50%;background:radial-gradient(#f7c9d0 55%,#e89aaa);transform:scale(0) rotate(-90deg);transition:transform .7s}
+#tr.c i{transform:scale(1.15)}
+main{background:url(fondo.jpg) center/cover}
+#s1 h1,#s1 p{background:#fffdf6cc;border-radius:12px;padding:2px 10px}
+.buzon{display:block;height:30vh;max-height:280px;margin:6px auto;filter:drop-shadow(0 8px 8px #0003)}
+.env{padding:34px 8px 14px}
+.st{width:64px;height:89px;padding:0;border:0;background:none;touch-action:none;position:relative;cursor:grab}
+.st img{width:100%;height:100%;display:block;pointer-events:none}
+.st.drag{z-index:5;cursor:grabbing;filter:drop-shadow(0 8px 6px #0005)}
+.slot img{filter:grayscale(1) brightness(.6);opacity:.4}.slot.ok img{filter:none;opacity:1}
+.pola{position:relative;display:block;width:170px;aspect-ratio:969/1200;margin:14px 6px 0 auto;padding:0;border:0;background:none;transform:rotate(4deg)}
+.pola img{position:absolute}.pola .f{inset:0;width:100%;height:100%}.pola .m{left:8.6%;top:10.7%;width:81.4%;height:65.8%;object-fit:cover}
+.pola span{position:absolute;left:36%;top:32%;width:28%;aspect-ratio:1;border-radius:50%;background:#0008;color:#fff;display:grid;place-items:center}
+#fl{cursor:grab}
+.letter{background:url(papel.jpg) 0 4px/475px auto;padding:30px 20px 100px 52px;color:#4a342d}
+.pola{width:150px;margin:-100px -8px 16px auto;z-index:2;filter:drop-shadow(0 6px 8px #0004)}
+#s3.on{display:flex;align-items:center;justify-content:center;padding:14px;background:url(telon.jpg) center/cover}
+.final{position:relative;width:100%;filter:drop-shadow(0 10px 18px #0004)}
+.final img{display:block;width:100%}.final .gato{position:absolute;left:30%;top:23%;width:40%}
+#tr i{all:unset;position:absolute;top:0;bottom:0;width:51%;background:url(telon.jpg) left/cover;box-shadow:0 0 22px #0006;transition:transform 1s ease-in-out;transform:translateX(-112%)}
+#tr i+i{right:0;background-position:right;transform:translateX(112%)}
+#tr.c i{transform:none}
+.tag{position:relative;background:url(papel.jpg) center/475px;border-radius:6px;padding:16px 16px 10px;margin:8px 4px;box-shadow:0 6px 16px #0003;transform:rotate(-1.5deg);color:#4a342d}
+.tag:before{content:"";position:absolute;top:-10px;left:calc(50% - 45px);width:90px;height:22px;background:#e9b9b9cc;transform:rotate(3deg)}
+.tag h1{font:600 34px 'Dancing Script',cursive;color:#8c2432;margin:0}
+#s1 .tag h1,#s1 .tag p{background:none}
+</style></head><body><main>
+<section id="s1" class="on"><div class="tag"><h1>Tengo un regalo para ti</h1><p>Alguien eligió tres estampillas. Arrastra hasta el sobre las que coinciden con las sombras.</p></div>
+<img class="buzon" src="buzon.png" alt="Buzón rojo con hojas"><div class="env" id="env"><div class="row" id="slots"></div></div><div class="row tray" id="tray"></div></section>
+<section id="s2"><div class="letter"><div style="font-style:normal">Para: <span class="name">Mel</span>
+De: <span class="name">Alguien</span></div>
+Hola Mel, te escribo para desearte una felices fiestas, esperando que estas épocas hayan ido de maravilla!! Este pequeño detalle es con el afán de dar cierre y pedir una vez más disculpas, me hubiera gustado haber hecho algunas cosas diferentes pero eso ya no se puede corregir y todo lo que tenia que decir ya lo dije, tal vez exagere JAJAJA, pero igualmente no dije nada que no haya pensado.
+Me despido agradeciendo el haberte conocido y deseándote lo mejor, eres una persona muy cálida, amigable y muy autentica eso me gusto mucho de ti.
+FELIZ NAVIDAD!! Te quiero mucho</div>
+<button class="pola" id="play" aria-label="Abrir video adjunto"><img class="m" src="mini.jpg" alt=""><img class="f" src="marco.png" alt=""><span>▶</span></button>
+<button class="go" id="next">Hay algo más</button></section>
+<section id="s3"><div class="final"><img src="sobre.png" alt="Sobre navideño"><img class="gato" src="gato.gif" alt="Gatito con gorro de Navidad"></div></section>
+<div id="vid"><video id="v" src="video.mp4" controls playsinline preload="auto"></video><button id="x" aria-label="Cerrar video">✕</button></div>
+<div id="tr" aria-hidden="true"></div></main>
+<script>
+const $=i=>document.getElementById(i),R=Math.random;
+let busy=false;
+for(let n=0;n<2;n++)$('tr').append(document.createElement('i'));
+function go(id,cb){if(busy)return;busy=true;$('tr').className='c';setTimeout(()=>{document.querySelector('section.on').className='';$(id).className='on';cb&&cb();$('tr').className='';busy=false},1200)}
+const right=[0,1,2];let done=0;
+right.forEach(n=>{const d=document.createElement('div');d.className='st slot';d.dataset.n=n;d.innerHTML=`<img src="s${n}.jpg" alt="">`;$('slots').append(d)});
+[4,1,3,6,0,7,5,2].forEach(n=>{const b=document.createElement('button');b.className='st';b.setAttribute('aria-label','Estampilla');b.innerHTML=`<img src="s${n}.jpg" alt="">`;
+const s=()=>document.querySelector(`.slot[data-n="${n}"]`);
+const place=()=>{s().classList.add('ok');b.style.visibility='hidden';if(++done==3){setTimeout(()=>$('env').classList.add('fly'),500);setTimeout(()=>go('s2'),1500)}};
+let o;const back=()=>{o=null;b.classList.remove('drag');b.style.transform=''};
+b.onpointerdown=e=>{o=[e.clientX,e.clientY];b.setPointerCapture(e.pointerId);b.classList.add('drag')};
+b.onpointermove=e=>{if(o)b.style.transform=`translate(${e.clientX-o[0]}px,${e.clientY-o[1]}px) scale(1.08)`};
+b.onpointercancel=back;
+b.onpointerup=e=>{if(!o)return;back();const t=s();if(t){const r=t.getBoundingClientRect();if(Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)<60)place()}};
+b.onclick=e=>{if(!e.detail&&s())place()};$('tray').append(b)});
+function open(){$('vid').style.display='block';$('v').currentTime=0;$('v').play().catch(()=>{})}
+$('play').onclick=open;
+$('x').onclick=()=>{$('v').pause();$('vid').style.display='none';$('next').focus()};
+$('next').onclick=()=>go('s3');
+</script></body></html>
